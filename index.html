@@ -1,151 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#101225">
-    <meta name="description" content="Discover QuizEarn: bilingual quizzes, math challenges, events, app updates, tutorials, and customer support.">
-    <title>QuizEarn | App Details, Tutorials & Support</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root { color-scheme: dark; --bg:#101225; --surface:#191b33; --surface-light:#20233e; --text:#f7f7ff; --muted:#b7bad0; --purple:#a78bfa; --purple-dark:#7c3aed; --gold:#facc6b; --line:rgba(255,255,255,.11); }
-        * { box-sizing:border-box; }
-        html { scroll-behavior:smooth; scroll-padding-top:85px; }
-        body { margin:0; background:var(--bg); color:var(--text); font-family:'DM Sans',sans-serif; line-height:1.65; }
-        a { color:inherit; }
-        .container { width:min(1120px,calc(100% - 40px)); margin:0 auto; }
-        .topbar { position:sticky; top:0; z-index:5; background:rgba(16,18,37,.92); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
-        .nav { min-height:72px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
-        .brand { font:800 1.45rem 'Outfit',sans-serif; text-decoration:none; letter-spacing:-.04em; }
-        .brand span { color:var(--gold); }
-        .nav-links { display:flex; align-items:center; gap:24px; }
-        .nav-links a { color:var(--muted); font-size:.92rem; text-decoration:none; }
-        .nav-links a:hover,.text-link:hover { color:var(--gold); }
-        .button { display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:13px 20px; border:0; border-radius:12px; color:#171326; background:var(--gold); font-weight:700; text-decoration:none; transition:transform .2s,background .2s; }
-        .button:hover { transform:translateY(-2px); background:#ffda8b; }
-        .button.secondary { color:var(--text); border:1px solid var(--line); background:var(--surface-light); }
-        .hero { position:relative; overflow:hidden; padding:92px 0 84px; background:radial-gradient(ellipse at 80% 10%,rgba(124,58,237,.28),transparent 36%),radial-gradient(ellipse at 15% 85%,rgba(250,204,107,.10),transparent 32%); }
-        .hero-grid { display:grid; grid-template-columns:1.15fr .85fr; align-items:center; gap:50px; }
-        .eyebrow { color:var(--gold); font-size:.82rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
-        h1,h2,h3 { font-family:'Outfit',sans-serif; line-height:1.18; }
-        h1 { max-width:700px; margin:16px 0; font-size:clamp(2.7rem,6vw,4.7rem); letter-spacing:-.045em; }
-        h1 .highlight { color:var(--purple); }
-        .hero-copy { max-width:620px; color:var(--muted); font-size:1.12rem; }
-        .hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
-        .hero-note { margin-top:14px; color:#9296b3; font-size:.88rem; }
-        .showcase { min-height:330px; display:grid; place-items:center; position:relative; }
-        .quiz-card { width:min(330px,100%); padding:26px; border:1px solid rgba(255,255,255,.15); border-radius:24px; background:linear-gradient(145deg,#242747,#17192f); box-shadow:0 25px 80px rgba(0,0,0,.35); transform:rotate(3deg); }
-        .quiz-card-top { display:flex; justify-content:space-between; color:var(--muted); font-size:.85rem; }
-        .progress { height:7px; margin:18px 0 24px; border-radius:20px; background:#353855; }
-        .progress span { display:block; width:65%; height:100%; border-radius:inherit; background:linear-gradient(90deg,var(--purple-dark),var(--gold)); }
-        .quiz-card h3 { margin:0 0 18px; font-size:1.25rem; }
-        .answer { margin-top:10px; padding:11px 13px; border:1px solid var(--line); border-radius:10px; color:var(--muted); }
-        .answer.selected { color:var(--text); border-color:var(--purple); background:rgba(167,139,250,.13); }
-        section { padding:78px 0; }
-        .section-heading { max-width:680px; margin:0 auto 38px; text-align:center; }
-        .section-heading h2 { margin:8px 0 12px; font-size:clamp(2rem,4vw,2.8rem); letter-spacing:-.03em; }
-        .section-heading p { margin:0; color:var(--muted); }
-        .cards { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
-        .card { padding:24px; border:1px solid var(--line); border-radius:18px; background:var(--surface); }
-        .card-icon { font-size:1.8rem; }
-        .card h3 { margin:13px 0 8px; font-size:1.2rem; }
-        .card p { margin:0; color:var(--muted); font-size:.95rem; }
-        .about { background:#15172c; border-block:1px solid var(--line); }
-        .about-grid { display:grid; grid-template-columns:.8fr 1.2fr; gap:54px; align-items:center; }
-        .about-panel { padding:30px; border:1px solid var(--line); border-radius:22px; background:linear-gradient(135deg,#242747,#191b33); }
-        .about-panel .big-icon { font-size:3rem; }
-        .about-panel p,.about-copy p { color:var(--muted); }
-        .about-copy h2 { margin:8px 0 18px; font-size:clamp(2rem,4vw,2.7rem); }
-        .pill-list { display:flex; flex-wrap:wrap; gap:9px; margin-top:20px; }
-        .pill { padding:7px 12px; border:1px solid var(--line); border-radius:999px; color:#dedcf0; font-size:.86rem; }
-        .updates { background:radial-gradient(ellipse at 50% 0,rgba(124,58,237,.12),transparent 55%); }
-        .update-box { max-width:820px; margin:0 auto; padding:30px; border:1px solid rgba(167,139,250,.3); border-radius:20px; background:var(--surface); }
-        .update-box h3 { margin:0 0 8px; }
-        .update-box p { color:var(--muted); margin:0; }
-        .update-box .button { margin-top:20px; }
-        .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
-        .step { padding:25px; border:1px solid var(--line); border-radius:18px; background:var(--surface); }
-        .step-number { display:grid; place-items:center; width:38px; height:38px; border-radius:50%; color:#171326; background:var(--gold); font-weight:800; }
-        .step h3 { margin:17px 0 7px; }
-        .step p { margin:0; color:var(--muted); }
-        .support { background:#15172c; border-top:1px solid var(--line); }
-        .support-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
-        .support-card { padding:27px; border:1px solid var(--line); border-radius:18px; background:var(--surface); }
-        .support-card h3 { margin-top:0; }
-        .support-card p { color:var(--muted); }
-        .text-link { color:var(--purple); text-decoration:none; font-weight:600; }
-        footer { padding:26px 0; color:#9296b3; font-size:.9rem; }
-        .footer-inner { display:flex; align-items:center; justify-content:space-between; gap:16px; }
-        .footer-links { display:flex; gap:18px; }
-        .footer-links a { color:#c6c7d8; text-decoration:none; }
-        @media (max-width:850px) { .nav-links{gap:14px}.nav-links a{font-size:.84rem}.cards{grid-template-columns:repeat(2,1fr)}.hero-grid{gap:20px} }
-        @media (max-width:650px) {
-            .container{width:min(100% - 30px,520px)}
-            .nav{min-height:64px;flex-wrap:wrap;padding:12px 0}.nav-links{order:3;width:100%;overflow-x:auto;padding:4px 0}.nav-links a{white-space:nowrap}.nav>.button{padding:10px 13px;font-size:.85rem}
-            .hero{padding:65px 0 45px}.hero-grid,.about-grid,.support-grid{grid-template-columns:1fr}.showcase{min-height:280px}section{padding:58px 0}.steps{grid-template-columns:1fr}.footer-inner{align-items:flex-start;flex-direction:column}
-        }
-        @media (max-width:420px) { .cards{grid-template-columns:1fr} }
-        @media (prefers-reduced-motion:reduce) { html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important} }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101225">
+  <meta name="description" content="Learn about QuizEarn, its quiz features, tutorials, updates, support contacts, and official Google Play listing.">
+  <title>QuizEarn | App Information & Official Support</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#101225;--surface:#191b33;--surface2:#20233e;--text:#f7f7ff;--muted:#b7bad0;--purple:#a78bfa;--gold:#facc6b;--line:rgba(255,255,255,.12)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 'DM Sans',sans-serif}a{color:inherit}.container{width:min(1080px,calc(100% - 36px));margin:auto}
+    .topbar{position:sticky;top:0;z-index:5;background:rgba(16,18,37,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{font:800 1.5rem 'Outfit',sans-serif;text-decoration:none}.brand span{color:var(--gold)}.navlinks{display:flex;gap:20px}.navlinks a{color:var(--muted);font-size:.92rem;text-decoration:none}.navlinks a:hover,.textlink:hover{color:var(--gold)}
+    .button{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:12px;background:var(--gold);color:#171326;font-weight:700;text-decoration:none;transition:transform .2s}.button:hover{transform:translateY(-2px)}.button.alt{color:var(--text);background:var(--surface2);border:1px solid var(--line)}
+    .hero{padding:84px 0;background:radial-gradient(ellipse at 80% 10%,rgba(124,58,237,.25),transparent 40%),radial-gradient(ellipse at 10% 100%,rgba(250,204,107,.1),transparent 36%)}.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:42px}.eyebrow{color:var(--gold);font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}h1,h2,h3{font-family:'Outfit',sans-serif;line-height:1.2}h1{font-size:clamp(2.6rem,6vw,4.4rem);letter-spacing:-.04em;margin:14px 0}h1 span{color:var(--purple)}.hero p{max-width:620px;color:var(--muted);font-size:1.1rem}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.note{font-size:.88rem!important;color:#999db8!important}
+    .preview{padding:25px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#242747,#17192f);box-shadow:0 24px 70px #0005;transform:rotate(2deg)}.preview-label{font-size:.8rem;color:var(--muted)}.preview h3{margin:22px 0 16px}.answer{padding:10px 12px;border:1px solid var(--line);border-radius:10px;color:var(--muted);margin-top:9px}.answer.active{border-color:var(--purple);color:var(--text);background:#a78bfa20}
+    section{padding:72px 0}.heading{max-width:680px;text-align:center;margin:0 auto 34px}.heading h2{font-size:clamp(2rem,4vw,2.7rem);margin:8px 0}.heading p,.card p,.copy p,.info p{color:var(--muted)}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.card,.step,.info{padding:23px;border:1px solid var(--line);border-radius:17px;background:var(--surface)}.icon{font-size:1.8rem}.card h3{margin:12px 0 6px}.card p{margin:0;font-size:.95rem}.tinted{background:#15172c;border-block:1px solid var(--line)}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.copy{max-width:760px;margin:auto}.copy h2{font-size:2.4rem;margin:10px 0}.callout{max-width:820px;margin:auto;padding:28px;border:1px solid #a78bfa55;border-radius:18px;background:var(--surface)}.callout p{color:var(--muted)}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.number{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--gold);color:#171326;font-weight:800}.step h3{margin:16px 0 6px}.step p{margin:0;color:var(--muted)}.textlink{color:var(--purple);font-weight:600;text-decoration:none}.trust-list{padding-left:20px;color:var(--muted)}.trust-list li{margin:8px 0}.small{font-size:.9rem;color:var(--muted)}footer{padding:25px 0;color:#9da0b7;font-size:.9rem}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.foot a{color:#d0d0df;text-decoration:none}
+    @media(max-width:850px){.navlinks{gap:12px}.navlinks a{font-size:.82rem}.grid4{grid-template-columns:repeat(2,1fr)}}@media(max-width:650px){.nav{flex-wrap:wrap;padding:10px 0}.navlinks{order:3;width:100%;overflow:auto;padding:4px 0}.navlinks a{white-space:nowrap}.nav>.button{padding:9px 12px;font-size:.85rem}.hero{padding:58px 0}.hero-grid,.grid2{grid-template-columns:1fr}.steps{grid-template-columns:1fr}section{padding:55px 0}.preview{transform:none}}@media(max-width:420px){.grid4{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  </style>
 </head>
 <body>
-    <div class="topbar">
-        <nav class="nav container" aria-label="Main navigation">
-            <a class="brand" href="#home" aria-label="QuizEarn home">Quiz<span>Earn</span></a>
-            <div class="nav-links">
-                <a href="#features">App details</a><a href="#updates">What's new</a><a href="#tutorial">Tutorial</a><a href="#about">About</a><a href="#support">Support</a>
-            </div>
-            <a class="button" href="https://play.google.com/store/apps/details?id=com.aistudio.quizearn.qzrp" target="_blank" rel="noopener noreferrer">Get the app</a>
-        </nav>
-    </div>
-    <main>
-        <section class="hero" id="home">
-            <div class="hero-grid container">
-                <div>
-                    <div class="eyebrow">Think fast. Play smart.</div>
-                    <h1>Challenge your brain.<br><span class="highlight">Make every answer count.</span></h1>
-                    <p class="hero-copy">Meet QuizEarn, a bilingual quiz app packed with fast-paced trivia, math and logic challenges, and live events. Play in Bengali or English.</p>
-                    <div class="hero-actions">
-                        <a class="button" href="https://play.google.com/store/apps/details?id=com.aistudio.quizearn.qzrp" target="_blank" rel="noopener noreferrer">▶ &nbsp; Download on Google Play</a>
-                        <a class="button secondary" href="#features">Explore the app</a>
-                    </div>
-                    <p class="hero-note">Available on Android. Check Google Play for the latest app information.</p>
-                </div>
-                <div class="showcase" aria-label="Illustration of a QuizEarn quiz question">
-                    <div class="quiz-card"><div class="quiz-card-top"><span>⚡ BULLET QUIZ</span><span>00:05</span></div><div class="progress"><span></span></div><h3>Ready for a quick challenge?</h3><div class="answer selected">A. Let's play!</div><div class="answer">B. Give me a hint</div><div class="answer">C. Next question</div></div>
-                </div>
-            </div>
-        </section>
-        <section id="features">
-            <div class="container">
-                <div class="section-heading"><div class="eyebrow">Inside QuizEarn</div><h2>One app. Plenty of ways to play.</h2><p>Pick a challenge, test what you know, and enjoy playing at your own pace.</p></div>
-                <div class="cards">
-                    <article class="card"><div class="card-icon">⚡</div><h3>Bullet Quiz</h3><p>Take on 20 quick questions with just 5 seconds for each answer. Stay sharp under pressure!</p></article>
-                    <article class="card"><div class="card-icon">🧠</div><h3>Math & Logic</h3><p>Put your number skills and reasoning to the test with engaging brain-teasing challenges.</p></article>
-                    <article class="card"><div class="card-icon">🌐</div><h3>Two languages</h3><p>Choose the language that feels right for you: Bengali or English.</p></article>
-                    <article class="card"><div class="card-icon">🏆</div><h3>Events & rewards</h3><p>Join weekly events and earn coins for correct answers. See the app for current reward and redemption details.</p></article>
-                </div>
-            </div>
-        </section>
-        <section class="updates" id="updates">
-            <div class="container"><div class="section-heading"><div class="eyebrow">News & announcements</div><h2>What's new</h2><p>Stay in the loop with QuizEarn.</p></div><div class="update-box"><h3>New features, events, and improvements</h3><p>We'll share QuizEarn announcements and update highlights here. For the current version and the latest release information, visit the app's Google Play page.</p><a class="button" href="https://play.google.com/store/apps/details?id=com.aistudio.quizearn.qzrp" target="_blank" rel="noopener noreferrer">View QuizEarn on Google Play</a></div></div>
-        </section>
-        <section id="tutorial">
-            <div class="container"><div class="section-heading"><div class="eyebrow">Quick start</div><h2>How to get started</h2><p>New to QuizEarn? Start playing in a few simple steps.</p></div><div class="steps">
-                <article class="step"><div class="step-number">1</div><h3>Download the app</h3><p>Install QuizEarn from Google Play on your Android device and open the app.</p></article>
-                <article class="step"><div class="step-number">2</div><h3>Choose your language</h3><p>Select Bengali or English, then explore the quiz modes and available events.</p></article>
-                <article class="step"><div class="step-number">3</div><h3>Play and learn</h3><p>Answer the questions, check your progress, and review the current rewards and rules in the app.</p></article>
-            </div></div>
-        </section>
-        <section class="about" id="about">
-            <div class="about-grid container"><div class="about-panel"><div class="big-icon">🎯</div><h3>QuizEarn</h3><p>Fast-paced trivia and brain challenges in Bengali and English.</p></div><div class="about-copy"><div class="eyebrow">About the app</div><h2>Learning and fun, one question at a time.</h2><p>QuizEarn is a quiz and trivia app designed for players who enjoy quick questions, math and logic challenges, and community events. Whether you have a few minutes or want to take on a longer challenge, there's something to test your knowledge.</p><p>Earn coins through correct answers and check the app for the latest details about rewards, eligibility, and redemption.</p><div class="pill-list"><span class="pill">Bengali & English</span><span class="pill">Quick quizzes</span><span class="pill">Math & logic</span><span class="pill">Live events</span></div></div></div>
-        </section>
-        <section class="support" id="support">
-            <div class="container"><div class="section-heading"><div class="eyebrow">We're here to help</div><h2>Customer support</h2><p>Questions, feedback, or need help with the app? Get in touch with the QuizEarn team.</p></div><div class="support-grid"><div class="support-card"><h3>Contact the team</h3><p>Email is the best way to reach us. If you're reporting a problem, include your device model, app version, and a short description of what happened. Please don't send passwords or payment details.</p><p><strong>Email:</strong> <a class="text-link" href="mailto:quizearn.official@gmail.com">quizearn.official@gmail.com</a></p><p><strong>Phone:</strong> <a class="text-link" href="tel:+966571210325">+966 57 121 0325</a></p></div><div class="support-card"><h3>Helpful links</h3><p>Find the app, read the privacy policy, or visit the QuizEarn website.</p><p><a class="text-link" href="https://play.google.com/store/apps/details?id=com.aistudio.quizearn.qzrp" target="_blank" rel="noopener noreferrer">QuizEarn on Google Play →</a></p><p><a class="text-link" href="https://sites.google.com/view/quizearn-privacy-policy/home" target="_blank" rel="noopener noreferrer">Privacy Policy →</a></p><p><a class="text-link" href="https://amranksa056.github.io/">amranksa056.github.io →</a></p></div></div></div>
-        </section>
-    </main>
-    <footer><div class="footer-inner container"><span>© 2026 QuizEarn Team. All rights reserved.</span><div class="footer-links"><a href="#support">Contact support</a><a href="https://sites.google.com/view/quizearn-privacy-policy/home" target="_blank" rel="noopener noreferrer">Privacy Policy</a></div></div></footer>
+  <header class="topbar"><nav class="nav container" aria-label="Main navigation">
+    <a class="brand" href="#home">Quiz<span>Earn</span></a>
+    <div class="navlinks"><a href="#app">App details</a><a href="#updates">What's new</a><a href="#tutorial">Tutorial</a><a href="#about">About</a><a href="#support">Support</a></div>
+    <a class="button" href="https://play.google.com/store/apps/details?id=com.aistudio.quizearn.qzrp" target="_blank" rel="noopener noreferrer">Official Play listing</a>
+  </nav></header>
+  <main>
+    <section class="hero" id="home"><div class="hero-grid container">
+      <div><div class="eyebrow">QuizEarn · Official app information</div><h1>Play. Think.<br><span>Challenge yourself.</span></h1>
+        <p>QuizEarn is a quiz app featuring fast-paced Bullet Quizzes, math and logic challenges, and events. The app is presented in Bengali and English.</p>
+        <div class="actions"><a class="button" href="https://play.google.com/store/apps/details?id=com.aistudio.quizearn.qzrp" target="_blank" rel="noopener noreferrer">View on Google Play</a><a class="button alt" href="#app">Explore app details</a></div>
+        <p class="note">For the current app version, availability, publisher details, and Google Play disclosures, use the official store listing.</p>
+      </div>
+      <div class="preview" aria-label="Illustrative quiz card, not an actual app screenshot"><div class="preview-label">Illustrative preview · Bullet Quiz</div><h3>Ready for a quick challenge?</h3><div class="answer active">A. Let's play!</div><div class="answer">B. Math & logic</div><div class="answer">C. Explore events</div></div>
+    </div></section>
+    <section id="app"><div class="container"><div class="heading"><div class="eyebrow">App details</div><h2>What you can explore</h2><p>Feature descriptions below are based on the information provided for QuizEarn. See the app for current modes and rules.</p></div>
+      <div class="grid4"><article class="card"><div class="icon">⚡</div><h3>Bullet Quiz</h3><p>Fast rounds with 20 questions and 5 seconds for each answer.</p></article><article class="card"><div class="icon">🧠</div><h3>Math & logic</h3><p>Practice quick thinking with math and reasoning challenges.</p></article><article class="card"><div class="icon">🌐</div><h3>Bengali & English</h3><p>Use the language option that works best for you.</p></article><article class="card"><div class="icon">🏆</div><h3>Events & coins</h3><p>Take part in events and learn about coin and reward rules inside the app.</p></article></div>
+    </div></section>
+    <section class="tinted" id="updates"><div class="container"><div class="heading"><div class="eyebrow">Updates</div><h2>What's new</h2><p>We don't want to invent release notes or show outdated version information.</p></div><div class="callout"><h3>See the latest release information</h3><p>Google Play has the current version and release notes published for your device and region. Check the listing before updating.</p><a class="button" href="https://play.google.com/store/apps/details?id=com.aistudio.quizearn.qzrp" target="_blank" rel="noopener noreferrer">Check Google Play</a></div></div></section>
+    <section id="tutorial"><div class="container"><div class="heading"><div class="eyebrow">Getting started</div><h2>How to start playing</h2><p>A simple introduction for new players.</p></div><div class="steps"><article class="step"><div class="number">1</div><h3>Install QuizEarn</h3><p>Open the official Google Play listing and install the app on a compatible Android device.</p></article><article class="step"><div class="number">2</div><h3>Choose your language</h3><p>Open the app and select Bengali or English if prompted; explore the available quiz modes.</p></article><article class="step"><div class="number">3</div><h3>Read the rules</h3><p>Review the rules, event terms, and any reward eligibility or redemption conditions shown in the app before participating.</p></article></div></div></section>
+    <section class="tinted" id="about"><div class="container copy"><div class="eyebrow">About QuizEarn</div><h2>A quiz app built around quick challenges</h2><p>QuizEarn brings together timed trivia, math and logic challenges, and events in Bengali and English. This website is an information and support page; the app and Google Play listing are the places to check current functionality, availability, and terms.</p><h3>Rewards and participation</h3><p>Coins, events, rewards, and redemption rules may have eligibility requirements and can change. Please read the current terms displayed in QuizEarn. This site does not promise a particular prize, cash payout, or outcome.</p></div></section>
+    <section id="trust"><div class="container"><div class="heading"><div class="eyebrow">Transparency</div><h2>Know where to verify</h2><p>We want players to be able to check important details before installing or participating.</p></div><div class="grid2">
+      <article class="info"><h3>Publisher and app details</h3><p>Check the Google Play listing for the publisher name, app description, supported devices, current version, ratings, and availability. We don't state a publisher's legal identity here unless it is confirmed on the official listing.</p><a class="textlink" href="https://play.google.com/store/apps/details?id=com.aistudio.quizearn.qzrp" target="_blank" rel="noopener noreferrer">Open the exact QuizEarn listing →</a></article>
+      <article class="info"><h3>Privacy and data</h3><p>Review the privacy policy and Google Play's Data safety section to understand the app's data practices. For questions about privacy or account data, contact the support address below.</p><a class="textlink" href="https://sites.google.com/view/quizearn-privacy-policy/home" target="_blank" rel="noopener noreferrer">Read the Privacy Policy →</a></article>
+    </div><p class="small">Store details and policies can vary by region and may change. Always rely on the current official listing and in-app terms.</p></div></section>
+    <section class="tinted" id="support"><div class="container"><div class="heading"><div class="eyebrow">Customer support</div><h2>Contact the QuizEarn team</h2><p>For app help or feedback, contact us directly using the details published for this website.</p></div><div class="grid2">
+      <article class="info"><h3>Support contacts</h3><p><strong>Email:</strong> <a class="textlink" href="mailto:quizearn.official@gmail.com">quizearn.official@gmail.com</a></p><p><strong>Phone:</strong> <a class="textlink" href="tel:+966571210325">+966 57 121 0325</a></p><p>When reporting an issue, include your device model, app version, and a description of the problem. Never email passwords, verification codes, or payment card details.</p></article>
+      <article class="info"><h3>About the people behind the app</h3><p>This website currently identifies the publisher as the QuizEarn Team and provides the support contacts above. Please use the publisher name and developer contact shown on Google Play as the authoritative source for the account that publishes the app.</p><p>If you need help with installation, app availability, or the latest release, visit the official listing.</p><a class="textlink" href="https://play.google.com/store/apps/details?id=com.aistudio.quizearn.qzrp" target="_blank" rel="noopener noreferrer">QuizEarn on Google Play →</a></article>
+    </div></div></section>
+  </main>
+  <footer><div class="foot container"><span>© 2026 QuizEarn Team. All rights reserved.</span><span><a href="#support">Support</a> · <a href="https://sites.google.com/view/quizearn-privacy-policy/home" target="_blank" rel="noopener noreferrer">Privacy Policy</a> · <a href="https://play.google.com/store/apps/details?id=com.aistudio.quizearn.qzrp" target="_blank" rel="noopener noreferrer">Google Play</a></span></div></footer>
 </body>
 </html>
